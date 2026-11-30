@@ -11,7 +11,6 @@ public class QuestListCanvas : MonoBehaviour
     [SerializeField] public Dictionary<QuestInstance, GameObject> QuestUIList = new Dictionary<QuestInstance, GameObject>();
 
     [Header("Quest List Fields")]
-    [SerializeField] private CanvasGroup questListCanvasGroup;
     [SerializeField] private Transform questListParent;
     [SerializeField] private GameObject questUI;
     [SerializeField] private GameObject questObjectiveUI;
@@ -21,7 +20,7 @@ public class QuestListCanvas : MonoBehaviour
     [SerializeField] private float objectiveSliderAnimDuration;
     private Dictionary<QuestObjective, Coroutine> objectiveCoroutines = new Dictionary<QuestObjective, Coroutine>();
 
-    private void OnEnable()
+    private void Awake()
     {
         if (Instance != null)
         {
@@ -37,7 +36,7 @@ public class QuestListCanvas : MonoBehaviour
         LoadAllQuests();
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         Instance = null;
         QuestManager.OnQuestStarted -= AddQuestUI;
@@ -77,6 +76,7 @@ public class QuestListCanvas : MonoBehaviour
 
         // Add to dictionary for stored reference
         QuestUIList.TryAdd(quest, tempQuestObject);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(questListParent.GetComponent<RectTransform>());
     }
 
     private void SetupObjectiveDisplay(GameObject objectiveObject, QuestObjective objectiveDetails)
@@ -99,6 +99,8 @@ public class QuestListCanvas : MonoBehaviour
             QuestUIList.Remove(quest);
             Destroy(questUI);
         }
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(questListParent.GetComponent<RectTransform>());
     }
 
     private void UpdateQuestUI(QuestInstance quest, QuestObjective objective)
