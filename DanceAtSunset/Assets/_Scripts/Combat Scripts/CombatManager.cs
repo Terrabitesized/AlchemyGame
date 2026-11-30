@@ -39,6 +39,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private GameObject map;
 
     [Header("Inherited Variables")]
+    public bool AutoFireCrystals = false;
     public int MaxCrystalCount = 3;
     [SerializeField] private List<int> inheritedSpellID = new List<int>();
     private List<Spell> equippedSpells = new List<Spell>();
@@ -190,6 +191,8 @@ public class CombatManager : MonoBehaviour
         InputHandler.PlayerInput.Combat.Spell2.started += CastSpell;
         InputHandler.PlayerInput.Combat.Spell3.started += CastSpell;
         InputHandler.PlayerInput.Combat.CancelSpell.started += StopSpell;
+
+        InputHandler.PlayerInput.Combat.FireCrystals.started += ManuallyFireCrystals;
     }
 
     private void OnDisable()
@@ -206,6 +209,8 @@ public class CombatManager : MonoBehaviour
         InputHandler.PlayerInput.Combat.Spell2.started -= CastSpell;
         InputHandler.PlayerInput.Combat.Spell3.started -= CastSpell;
         InputHandler.PlayerInput.Combat.CancelSpell.started -= StopSpell;
+
+        InputHandler.PlayerInput.Combat.FireCrystals.started -= ManuallyFireCrystals;
     }
 
     private void OnDestroy()
@@ -481,12 +486,24 @@ public class CombatManager : MonoBehaviour
 
         numberOfCrystals++;
 
+        if (!AutoFireCrystals)
+            return;
+
         if (numberOfCrystals == MaxCrystalCount)
         {
             wantsToCast = true;
             StartCoroutine(FireAllCrystals());
         }
 
+    }
+
+    private void ManuallyFireCrystals(InputAction.CallbackContext context)
+    {
+        if (numberOfCrystals == MaxCrystalCount)
+        {
+            wantsToCast = true;
+            StartCoroutine(FireAllCrystals());
+        }
     }
 
     private IEnumerator FireAllCrystals()

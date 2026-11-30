@@ -561,6 +561,16 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""FireCrystals"",
+                    ""type"": ""Button"",
+                    ""id"": ""f7904ee7-efc0-4e0c-8b99-53372175123b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""ClearIngredients"",
                     ""type"": ""Button"",
                     ""id"": ""4f607145-453d-4ca8-b5b8-f9bac973f46d"",
@@ -879,7 +889,7 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""06802412-17ec-45bb-a5dd-752cd7286abf"",
-                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""path"": ""<Gamepad>/buttonEast"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": "";Gamepad"",
@@ -895,6 +905,28 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""CancelSpell"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4702ba61-c442-415f-b883-86e75561673e"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Gamepad"",
+                    ""action"": ""FireCrystals"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1ac6755c-084c-4e4b-b32d-220495bfce31"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""FireCrystals"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1604,6 +1636,7 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
         m_Combat_Spell2 = m_Combat.FindAction("Spell2", throwIfNotFound: true);
         m_Combat_Spell3 = m_Combat.FindAction("Spell3", throwIfNotFound: true);
         m_Combat_CancelSpell = m_Combat.FindAction("CancelSpell", throwIfNotFound: true);
+        m_Combat_FireCrystals = m_Combat.FindAction("FireCrystals", throwIfNotFound: true);
         m_Combat_ClearIngredients = m_Combat.FindAction("ClearIngredients", throwIfNotFound: true);
         m_Combat_Dash = m_Combat.FindAction("Dash", throwIfNotFound: true);
         m_Combat_Ultimate = m_Combat.FindAction("Ultimate", throwIfNotFound: true);
@@ -1873,6 +1906,7 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
     private readonly InputAction m_Combat_Spell2;
     private readonly InputAction m_Combat_Spell3;
     private readonly InputAction m_Combat_CancelSpell;
+    private readonly InputAction m_Combat_FireCrystals;
     private readonly InputAction m_Combat_ClearIngredients;
     private readonly InputAction m_Combat_Dash;
     private readonly InputAction m_Combat_Ultimate;
@@ -1913,6 +1947,10 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Combat/CancelSpell".
         /// </summary>
         public InputAction @CancelSpell => m_Wrapper.m_Combat_CancelSpell;
+        /// <summary>
+        /// Provides access to the underlying input action "Combat/FireCrystals".
+        /// </summary>
+        public InputAction @FireCrystals => m_Wrapper.m_Combat_FireCrystals;
         /// <summary>
         /// Provides access to the underlying input action "Combat/ClearIngredients".
         /// </summary>
@@ -1977,6 +2015,9 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
             @CancelSpell.started += instance.OnCancelSpell;
             @CancelSpell.performed += instance.OnCancelSpell;
             @CancelSpell.canceled += instance.OnCancelSpell;
+            @FireCrystals.started += instance.OnFireCrystals;
+            @FireCrystals.performed += instance.OnFireCrystals;
+            @FireCrystals.canceled += instance.OnFireCrystals;
             @ClearIngredients.started += instance.OnClearIngredients;
             @ClearIngredients.performed += instance.OnClearIngredients;
             @ClearIngredients.canceled += instance.OnClearIngredients;
@@ -2021,6 +2062,9 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
             @CancelSpell.started -= instance.OnCancelSpell;
             @CancelSpell.performed -= instance.OnCancelSpell;
             @CancelSpell.canceled -= instance.OnCancelSpell;
+            @FireCrystals.started -= instance.OnFireCrystals;
+            @FireCrystals.performed -= instance.OnFireCrystals;
+            @FireCrystals.canceled -= instance.OnFireCrystals;
             @ClearIngredients.started -= instance.OnClearIngredients;
             @ClearIngredients.performed -= instance.OnClearIngredients;
             @ClearIngredients.canceled -= instance.OnClearIngredients;
@@ -2509,6 +2553,13 @@ public partial class @PlayerInputSystem: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnCancelSpell(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "FireCrystals" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnFireCrystals(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "ClearIngredients" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

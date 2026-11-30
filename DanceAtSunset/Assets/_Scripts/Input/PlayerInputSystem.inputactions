@@ -475,6 +475,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "FireCrystals",
+                    "type": "Button",
+                    "id": "f7904ee7-efc0-4e0c-8b99-53372175123b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "ClearIngredients",
                     "type": "Button",
                     "id": "4f607145-453d-4ca8-b5b8-f9bac973f46d",
@@ -793,7 +803,7 @@
                 {
                     "name": "",
                     "id": "06802412-17ec-45bb-a5dd-752cd7286abf",
-                    "path": "<Gamepad>/buttonWest",
+                    "path": "<Gamepad>/buttonEast",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
@@ -809,6 +819,28 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "CancelSpell",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4702ba61-c442-415f-b883-86e75561673e",
+                    "path": "<Gamepad>/buttonWest",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "FireCrystals",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1ac6755c-084c-4e4b-b32d-220495bfce31",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "FireCrystals",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
