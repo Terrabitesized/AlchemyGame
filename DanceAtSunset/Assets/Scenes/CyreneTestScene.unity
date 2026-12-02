@@ -2083,6 +2083,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicSource: {fileID: 24945173}
   sfxSource: {fileID: 24945172}
+  expSource: {fileID: 0}
   combatMusic:
   - {fileID: 8300000, guid: fca34766bd47a97409a57eb6e172e724, type: 3}
   - {fileID: 8300000, guid: d6fc4cfe7afa657439ab4b4b5d12de2b, type: 3}
@@ -37093,6 +37094,7 @@ GameObject:
   - component: {fileID: 1129082107334190245}
   - component: {fileID: 2683773341258150525}
   - component: {fileID: 1445148785}
+  - component: {fileID: 8782926692050467917}
   m_Layer: 0
   m_Name: TestBarrel
   m_TagString: Untagged
@@ -38670,12 +38672,25 @@ Transform:
   m_GameObject: {fileID: 5799548966339576451}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.71, y: 1.19, z: -22.2}
+  m_LocalPosition: {x: 56.21, y: 1.19, z: -88.45}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8782926692050467917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5799548966339576451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 786b59424ba59154e8ef198802f893b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveableObject
+  uniqueID: 8f643468-38be-4d76-ade1-efb075f9b6a3
 --- !u!4 &8834018585608836241
 Transform:
   m_ObjectHideFlags: 0

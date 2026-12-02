@@ -7,6 +7,7 @@ public class CombatSFXManager : MonoBehaviour
 
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioSource expSource;
 
     [Header("Music")]
     [SerializeField] private AudioClip[] combatMusic;
@@ -288,7 +289,11 @@ public class CombatSFXManager : MonoBehaviour
 
     private void PlayExperienceSFX(int v)
     {
-        sfxSource.PlayOneShot(experienceGrantedSFX);
+        if (expSource.isPlaying)
+            return;
+
+        expSource.clip = experienceGrantedSFX;
+        expSource.Play();
     }
 
     private void PlayLevelUpSFX(int level, LevelUpRewards rewards)

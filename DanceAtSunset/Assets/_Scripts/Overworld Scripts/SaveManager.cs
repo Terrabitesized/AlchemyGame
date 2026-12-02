@@ -43,6 +43,8 @@ public class SaveManager : MonoBehaviour
         foreach (ISavable component in components)
             component.CaptureSaveData(data);
 
+        data.WorldState = WorldStateManager.Instance.GetSaveData();
+
         // Write the completed save
         string json = JsonUtility.ToJson(data, true);
 
@@ -98,6 +100,7 @@ public class SaveManager : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+        WorldStateManager.Instance.LoadState(data.WorldState);
 
         StartCoroutine(LoadGameCoroutine(data));
     }
@@ -130,4 +133,4 @@ public class SaveManager : MonoBehaviour
 
         //OnGameLoaded?.Invoke(slot);
     }
-    }
+}

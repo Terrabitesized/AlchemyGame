@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using JetBrains.Annotations;
-using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 
 [Serializable]
@@ -19,6 +17,8 @@ public class GameSaveData
     public InventorySaveData Inventory = new InventorySaveData();
 
     public QuestSaveData Quests = new QuestSaveData();
+
+    public WorldStateSaveData WorldState = new WorldStateSaveData();
 }
 
 /**
@@ -83,4 +83,24 @@ public class QuestInstanceSaveData
 {
     public int QuestID;
     public List<int> ObjectiveProgress = new();
+}
+
+[Serializable]
+public class WorldStateSaveData
+{
+    public List<WorldObjectSaveData> Objects = new();
+}
+
+[Serializable]
+public class WorldObjectSaveData
+{
+    public string ID;
+    public List<WorldStateFlag> Flags = new();
+}
+
+[Serializable]
+public class WorldStateFlag
+{
+    public string Key;
+    public bool Value;
 }
