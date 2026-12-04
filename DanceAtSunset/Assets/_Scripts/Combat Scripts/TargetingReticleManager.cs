@@ -2,11 +2,25 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering.Universal.Internal;
 
 public class TargetingReticleManager : MonoBehaviour
 {
+    [Header("Inspector References")]
     [SerializeField] private GameObject reticlePrefab;
+    [SerializeField] private Material reticleMaterial;
+
+    [Header("Animation Parameters")]
+    [SerializeField] private float maxReticleScale;
+    [SerializeField] private float minReticleScale;
+    [SerializeField] private float reticleScaleSpeed;
+    [SerializeField] private float reticleRotationSpeed;
+    [SerializeField] private Color enemyTargetColor;
+    [SerializeField] private Color playerTargetColor;
     private TargetingState targetingState;
+
+    private readonly int RETICLE_SCALE = Shader.PropertyToID("_Scale");
+    private readonly int RETICLE_COLOR = Shader.PropertyToID("_MainColor");
 
     private GameObject playerCamera;
     private readonly Dictionary<GameObject, GameObject> activeReticles = new Dictionary<GameObject, GameObject>();
@@ -43,6 +57,11 @@ public class TargetingReticleManager : MonoBehaviour
 
             reticle.transform.rotation = lookRotation;
         }
+
+        float reticleScaleOffset = (maxReticleScale - minReticleScale) / 2;
+
+        reticleMaterial.SetFloat(RETICLE_SCALE, reticleScaleOffset *
+            Mathf.Sin(Time.time * reticleScaleSpeed) + minReticleScale);
     }
 
     private void OnSpellPrimed(Spell spell)
@@ -57,7 +76,7 @@ public class TargetingReticleManager : MonoBehaviour
                 break;
 
             case SelfTargeting:
-                ClosestTargetReticle(CombatManager.Instance.GetPlayerGameObject());
+                SelfTargetReticle();
                 Debug.Log("I USED A SINGLE TARGET SPELL");
                 break;
 
@@ -83,6 +102,7 @@ public class TargetingReticleManager : MonoBehaviour
     {
         ClearReticles();
         AddTargetReticle(enemy);
+        reticleMaterial.SetColor(RETICLE_COLOR, enemyTargetColor);
     }
 
     /// <summary>
@@ -92,6 +112,7 @@ public class TargetingReticleManager : MonoBehaviour
     {
         ClearReticles();
         AddTargetReticle(CombatManager.Instance.GetPlayerGameObject());
+        reticleMaterial.SetColor(RETICLE_COLOR, playerTargetColor);
     }
 
     /// <summary>
@@ -103,6 +124,8 @@ public class TargetingReticleManager : MonoBehaviour
 
         foreach (GameObject target in CombatManager.Instance.GetEnemiesInCombat())
             AddTargetReticle(target);
+
+        reticleMaterial.SetColor(RETICLE_COLOR, enemyTargetColor);
     }
 
     /// <summary>

@@ -4138,6 +4138,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetingReticleManager
   reticlePrefab: {fileID: 784126804372029577, guid: 626f931a9a242574ab0c98a79795d67a, type: 3}
+  reticleMaterial: {fileID: 2100000, guid: 47b4fe8f85c4129428f89c8cae13aa13, type: 2}
+  maxReticleScale: 1
+  minReticleScale: 0.8
+  reticleScaleSpeed: 2
+  reticleRotationSpeed: 0
+  enemyTargetColor: {r: 1, g: 0.3647059, b: 0.38039216, a: 0}
+  playerTargetColor: {r: 0.36470592, g: 0.84641993, b: 1, a: 0}
 --- !u!4 &1606032758
 Transform:
   m_ObjectHideFlags: 0

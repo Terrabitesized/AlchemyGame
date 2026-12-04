@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Yuh
+  m_Name: M_TargetReticleMat
   m_Shader: {fileID: -6465566751694194690, guid: f9341b0677e98aa4985f0640a2eb4b21, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -59,8 +59,8 @@ Material:
     - _Float: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Rotation_Speed: 0.5
-    - _Scale: 1
+    - _Rotation_Speed: 1
+    - _Scale: 0.8981229
     - _Segments: 5
     - _Stencil: 0
     - _StencilComp: 8
@@ -72,6 +72,6 @@ Material:
     - _UIMaskSoftnessY: 1
     m_Colors:
     - _ClipRect: {r: 0, g: 0, b: 0, a: 0}
-    - _MainColor: {r: 1, g: 1, b: 1, a: 0}
+    - _MainColor: {r: 1, g: 0.3647059, b: 0.38039216, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
