@@ -41,15 +41,12 @@ public class SingleTargeting : TargetingStrategy
         this.abilty = ability;
         this.targetingManager = targetingManager;
 
-        IDamagable target = targetingManager.GetRandomTarget();
+        IDamagable target = targetingManager.GetClosestTarget();
 
         if (target != null)
-        {
             ability.Execute(target, attacker);
-        } else
-        {
+        else
             Debug.Log("I COULDN'T FIND A TARGET");
-        }
 
         ability.AbilityCompletion(targetingManager, attacker);
     }

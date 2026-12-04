@@ -20,6 +20,11 @@ public class CombatObjectPool : MonoBehaviour
     private List<GameObject> damagePopupPool = new List<GameObject>();
     [SerializeField] private int damagePopupAmountToInstantiate = 10;
 
+    [Header("Targeting Reticle Prefabs")]
+    [SerializeField] private GameObject targetingReticlePrefab;
+    private List<GameObject> targetingReticlePool = new List<GameObject>();
+    [SerializeField] private int targetingReticleAmountToInstantiate = 3;
+
     [Header("Default Pool Settings")]
     [SerializeField] private int defaultPoolSize = 10;
     [SerializeField] private bool expandPoolIfNeeded = true;

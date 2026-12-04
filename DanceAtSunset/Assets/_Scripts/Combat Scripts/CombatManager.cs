@@ -27,6 +27,9 @@ public class CombatManager : MonoBehaviour
     public bool IsBattleOver = false;
     public bool CanCollectCrystals = true;
 
+    public static event Action<GameObject> OnClosestEnemyChanged;
+    public static GameObject ClosestEnemy { get; private set; }
+
     public InputHandler InputHandler;
 
     [Header("Manager References")]
@@ -99,6 +102,8 @@ public class CombatManager : MonoBehaviour
             Instance = this;
         else
             Destroy(this.gameObject);
+
+        ClosestEnemy = null;
 
         // Set combat flow
         CombatFlow = true;
@@ -175,6 +180,8 @@ public class CombatManager : MonoBehaviour
 
         // Lock player mouse
         Cursor.lockState = CursorLockMode.Locked;
+
+        UpdateClosestEnemy();
     }
 
     private void OnEnable()
@@ -289,18 +296,6 @@ public class CombatManager : MonoBehaviour
     {
         if (!IsBattleOver && CombatFlow)
         {
-            // Allows player to dispense their collected ingredients
-            //if (Input.GetKey(KeyCode.Space))
-            //    Time.timeScale = 0f;
-            //else
-            //    Time.timeScale = 1f;
-
-            // Checks if game should end
-            if (playerStats.CurrentHealth <= 0)
-            {
-                Debug.Log("Player has died! Game should end");
-
-            }
             if (enemiesInCombat.Count == 0)
             {
                 Debug.Log("All enemies have died! Game should end");
@@ -323,7 +318,38 @@ public class CombatManager : MonoBehaviour
                     finalSequencePlaying = true;
                 }
             }
+
+            UpdateClosestEnemy();
         }
+    }
+
+    private void UpdateClosestEnemy()
+    {
+        // Determine closest enemy
+        if (enemiesInCombat.Count == 1)
+            ClosestEnemy = enemiesInCombat[0];
+
+        GameObject tempClosestEnemy = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (GameObject enemy in enemiesInCombat)
+        {
+            if (enemy == null)
+                continue;
+
+            float distance = (enemy.transform.position - player.transform.position).sqrMagnitude;
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                tempClosestEnemy = enemy;
+            }
+        }
+
+        if (ClosestEnemy != tempClosestEnemy)
+            OnClosestEnemyChanged?.Invoke(tempClosestEnemy);
+
+        ClosestEnemy = tempClosestEnemy;
     }
 
     #region SPELL_CASTING
@@ -476,13 +502,11 @@ public class CombatManager : MonoBehaviour
         string hexColor = "#" + ColorUtility.ToHtmlStringRGB(crystal.color);
 
         if (numberOfCrystals == 0)
-        {
             subtitles.SetText($"<color={hexColor}>" + crystal.crystalSpell.spellName + "</color>");
-        }
         else if (numberOfCrystals > 0)
-        {
             subtitles.SetText(subtitles.text + " + " + $"<color={hexColor}>" + crystal.crystalSpell.spellName + "</color>");
-        }
+        else if(numberOfCrystals == MaxCrystalCount && !AutoFireCrystals)
+            subtitles.SetText("PRESS F TO FIRE!");
 
         numberOfCrystals++;
 
@@ -499,6 +523,9 @@ public class CombatManager : MonoBehaviour
 
     private void ManuallyFireCrystals(InputAction.CallbackContext context)
     {
+        if (AutoFireCrystals)
+            return;
+
         if (numberOfCrystals == MaxCrystalCount)
         {
             wantsToCast = true;
@@ -509,7 +536,6 @@ public class CombatManager : MonoBehaviour
     private IEnumerator FireAllCrystals()
     {
         subtitles.SetText("Empty");
-
 
         yield return new WaitForEndOfFrame();
         // CAST ALL SPELLS
@@ -686,7 +712,7 @@ public class CombatManager : MonoBehaviour
     }
 #endregion
 
-    public int CalculateDamage(Stats attacker, Stats defender, int basePower)
+    public static int CalculateDamage(Stats attacker, Stats defender, int basePower)
     {
         // If attackerStats == null, this is a DoT or True Damage effect
         if (attacker == null)
@@ -758,28 +784,6 @@ public class CombatManager : MonoBehaviour
             enemies.Add(enemy.GetComponent<IDamagable>());
 
         return enemies;
-    }
-
-    public GameObject GetNearestEnemy(GameObject startPos = null)
-    {
-        if (startPos == null)
-            startPos = player;
-
-        if(enemiesInCombat.Count == 1)
-            return enemiesInCombat[0];
-
-        int closestEnemyIndex = 0;
-
-        for (int i = 1; i < enemiesInCombat.Count; i++)
-        {
-            if(Vector3.Distance(startPos.transform.position, enemiesInCombat[i].transform.position) <
-                Vector3.Distance(startPos.transform.position, enemiesInCombat[closestEnemyIndex].transform.position))
-            {
-                closestEnemyIndex = i;
-            }
-        }
-
-        return enemiesInCombat[closestEnemyIndex] != null ? enemiesInCombat[closestEnemyIndex] : null;
     }
 
     public int GetEnemyCount()

@@ -110,9 +110,6 @@ public class CrystalProjectile : MonoBehaviour
         if (spreadDirectionVector.sqrMagnitude < 0.001f)
             spreadDirectionVector = Vector3.right;
 
-        // TEMP
-
-
         // Travel towards enemy
         while (Vector3.Distance(transform.position, targetPosition) > .1f)
         {
@@ -125,7 +122,7 @@ public class CrystalProjectile : MonoBehaviour
 
             // Ensure target has not died in transit
             if (target == null)
-                target = CombatManager.Instance.GetNearestEnemy(gameObject);
+                target = CombatManager.ClosestEnemy;
 
             targetPosition = target.transform.position;
 

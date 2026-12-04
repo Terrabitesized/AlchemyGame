@@ -590,7 +590,7 @@ public class CombatMovement : MonoBehaviour, IInvulnerable
         float progress = 0f;
 
         Quaternion startRotation = playerModel.transform.rotation;
-        Vector3 targetPosition = CombatManager.Instance.GetNearestEnemy().transform.position;
+        Vector3 targetPosition = CombatManager.ClosestEnemy.transform.position;
         Vector3 direction = targetPosition - playerModel.transform.position;
 
         direction.y = 0f;

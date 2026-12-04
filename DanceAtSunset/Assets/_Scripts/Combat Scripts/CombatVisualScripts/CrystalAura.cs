@@ -59,9 +59,7 @@ public class CrystalAura : MonoBehaviour
             GetPooledObject(auraCrystalGameObject).GetComponent<CrystalProjectile>();
 
         if(crystalProjectile == null)
-        {
             Debug.Log("OH MY GOD HTE PROJECTILE IS NULLLLLLLLLL");
-        }
 
         crystalProjectile.gameObject.SetActive(true);
         crystals.Add(crystalProjectile);
@@ -92,7 +90,7 @@ public class CrystalAura : MonoBehaviour
         yield return new WaitForSeconds(crystalFireDelay);
 
         foreach (CrystalProjectile projectile in firingCrystals)
-            projectile.Fire(CombatManager.Instance.GetNearestEnemy());
+            projectile.Fire(CombatManager.ClosestEnemy);
 
         ClearCrystals();
     }

@@ -109,7 +109,7 @@ public class EnemyStats : MonoBehaviour, IDamagable
 
     public void TakeDamage(int basePower, Stats attackerStats)
     {
-        int damage = CombatManager.Instance.CalculateDamage(attackerStats, Stats, basePower);
+        int damage = CombatManager.CalculateDamage(attackerStats, Stats, basePower);
         ProcessDamage(damage);
     }
 

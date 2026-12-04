@@ -62,7 +62,7 @@ public class CombatPlayerStats : MonoBehaviour, IDamagable
 
     public void TakeDamage(int basePower, Stats attackerStats)
     {
-        int damage = CombatManager.Instance.CalculateDamage(attackerStats, Stats, basePower);
+        int damage = CombatManager.CalculateDamage(attackerStats, Stats, basePower);
 
         if (basePower > 0)
             combatManager.IncreaseDamageTaken(damage);

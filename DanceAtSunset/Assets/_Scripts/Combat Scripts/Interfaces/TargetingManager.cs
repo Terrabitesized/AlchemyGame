@@ -35,6 +35,13 @@ public class TargetingManager : MonoBehaviour
         return targets[enemyTargetIndex];
     }
 
+    public IDamagable GetClosestTarget()
+    {
+        if (CombatManager.Instance == null) return null;
+
+        return CombatManager.ClosestEnemy.GetComponent<IDamagable>();
+    }
+
     /// <summary>
     /// If PotionManager is not null (meaning we are in combat), returns a list of IDamagables from the list of enemies in combat.
     /// </summary>
