@@ -56,6 +56,11 @@ public class TargetingReticleManager : MonoBehaviour
                 Debug.Log("I USED A SINGLE TARGET SPELL");
                 break;
 
+            case SelfTargeting:
+                ClosestTargetReticle(CombatManager.Instance.GetPlayerGameObject());
+                Debug.Log("I USED A SINGLE TARGET SPELL");
+                break;
+
             case AllTargeting:
                 AllTargetReticle();
                 Debug.Log("I USED A ALL TARGET SPELL");
@@ -70,19 +75,6 @@ public class TargetingReticleManager : MonoBehaviour
     {
         ClosestTargetReticle(CombatManager.ClosestEnemy);
     }
-
-    ///// <summary>
-    ///// Changes the manager's behavior based on a provided targetingState
-    ///// </summary>
-    //private void UpdateTargetingState(TargetingState targetingState)
-    //{
-    //    this.targetingState = targetingState;
-
-    //    if (targetingState == TargetingState.ClosestTarget)
-    //        ClosestTargetReticle(CombatManager.ClosestEnemy);
-    //    else if (targetingState == TargetingState.AllTarget)
-    //        AllTargetReticle();
-    //}
 
     /// <summary>
     /// Clears all existing reticles, and sets a reticle on the closest target.
