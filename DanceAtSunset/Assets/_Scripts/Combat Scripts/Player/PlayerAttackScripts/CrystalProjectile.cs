@@ -77,8 +77,6 @@ public class CrystalProjectile : MonoBehaviour
 
     private void ResetCrystal()
     {
-        //Debug.Log("AM I GETTING CALLED?");
-        // NEEDS TO RESET THEIR POSITION???
         if(travelCoroutine != null )
            StopCoroutine(travelCoroutine);
 
@@ -89,15 +87,20 @@ public class CrystalProjectile : MonoBehaviour
 
     private IEnumerator FireCrystal(GameObject target)
     {
-        if (spell == null)
-            Debug.Log("THIS SPELL IS NULL!!!!");
+        yield return MoveCrystal(target);
 
+        spell.spellAbility.Execute(target.GetComponent<IDamagable>(),
+            CombatManager.Instance.GetPlayerDamagable());
+
+        ResetCrystal();
+    }
+
+    private IEnumerator MoveCrystal(GameObject target)
+    {
         float travelTime = 0f;
 
         Vector3 startPosition = transform.position;
         Vector3 targetPosition = target.transform.position;
-
-        // TEMP
 
         Vector3 travelDirection =
             (targetPosition - startPosition).normalized;
@@ -146,7 +149,7 @@ public class CrystalProjectile : MonoBehaviour
                 * spreadDistance
                 * spreadMultiplier;
 
-            float heightOffset = 
+            float heightOffset =
                 spreadCurve.Evaluate(progress)
                 * spreadDistance
                 * (-Mathf.Abs(spreadMultiplier) + 1);
@@ -159,10 +162,5 @@ public class CrystalProjectile : MonoBehaviour
 
             yield return null;
         }
-
-        spell.spellAbility.Target(CombatManager.Instance.GetTargetingManager(),
-            CombatManager.Instance.GetPlayerDamagable());
-
-        ResetCrystal();
     }
 }

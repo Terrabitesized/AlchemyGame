@@ -139,8 +139,6 @@ public class StatModifyingEffectFactory : IEffectFactory<IDamagable>
             value = value,
             duration = duration
         };
-
-
     }
 
 }
