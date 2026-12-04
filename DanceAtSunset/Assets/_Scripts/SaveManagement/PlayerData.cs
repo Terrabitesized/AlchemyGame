@@ -33,7 +33,7 @@ public class PlayerData
     public static Action<int> OnExperienceGained;
     public static Action<int, LevelUpRewards> OnPlayerLevelUp;
 
-    public PlayerData() { PlayerBaseStats = new BaseStats(937, 937, 5, 5); EquippedSpellIDs.Add(0); EquippedSpellIDs.Add(5); EquippedSpellIDs.Add(1); }
+    public PlayerData() { PlayerBaseStats = new BaseStats(937, 937, 5, 5); EquippedSpellIDs.Add(0); EquippedSpellIDs.Add(1); EquippedSpellIDs.Add(5); }
 
     public PlayerData(BaseStats baseStats, List<int> equippedSpells, List<int> knownSpells, int CurrentLevel = 1, int CurrentExperience = 0, int Gold = 0, int TotalPlayTime = 0)
     {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,11 +23,15 @@ public class TargetingReticleManager : MonoBehaviour
     private void OnEnable()
     {
         CombatManager.OnClosestEnemyChanged += ClosestTargetReticle;
+        CombatManager.OnSpellPrimed += OnSpellPrimed;
+        CombatManager.OnSpellCompleted += ResetReticleState;
+        CombatManager.OnSpellFail += ResetReticleState;
     }
 
     private void OnDisable()
     {
         CombatManager.OnClosestEnemyChanged -= ClosestTargetReticle;
+        CombatManager.OnSpellPrimed -= OnSpellPrimed;
     }
 
     private void LateUpdate()
@@ -40,23 +45,61 @@ public class TargetingReticleManager : MonoBehaviour
         }
     }
 
-    private void UpdateTargetingState(TargetingState targetingState)
+    private void OnSpellPrimed(Spell spell)
     {
-        this.targetingState = targetingState;
+        TargetingStrategy strategy = spell.spellAbility.targetingStrategy;
 
-        if (targetingState == TargetingState.ClosestTarget)
-            AddTargetReticle(CombatManager.ClosestEnemy);
-        else
-            Debug.Log("");
+        switch (strategy)
+        {
+            case SingleTargeting:
+                ClosestTargetReticle(CombatManager.ClosestEnemy);
+                Debug.Log("I USED A SINGLE TARGET SPELL");
+                break;
+
+            case AllTargeting:
+                AllTargetReticle();
+                Debug.Log("I USED A ALL TARGET SPELL");
+                break;
+
+            default:
+                break;
+        }
     }
+
+    private void ResetReticleState()
+    {
+        ClosestTargetReticle(CombatManager.ClosestEnemy);
+    }
+
+    ///// <summary>
+    ///// Changes the manager's behavior based on a provided targetingState
+    ///// </summary>
+    //private void UpdateTargetingState(TargetingState targetingState)
+    //{
+    //    this.targetingState = targetingState;
+
+    //    if (targetingState == TargetingState.ClosestTarget)
+    //        ClosestTargetReticle(CombatManager.ClosestEnemy);
+    //    else if (targetingState == TargetingState.AllTarget)
+    //        AllTargetReticle();
+    //}
 
     /// <summary>
     /// Clears all existing reticles, and sets a reticle on the closest target.
     /// </summary>
-    private void ClosestTargetReticle(GameObject target)
+    private void ClosestTargetReticle(GameObject enemy)
     {
         ClearReticles();
-        AddTargetReticle(target);
+        AddTargetReticle(enemy);
+    }
+
+    /// <summary>
+    /// Sets a reticle on the player
+    /// </summary>
+    private void SelfTargetReticle()
+    {
+        ClearReticles();
+        AddTargetReticle(CombatManager.Instance.GetPlayerGameObject());
     }
 
     /// <summary>
