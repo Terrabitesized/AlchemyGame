@@ -1,33 +1,37 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class TargetingReticleManager : MonoBehaviour
 {
     [SerializeField] private GameObject reticlePrefab;
+    private TargetingState targetingState;
 
     private GameObject playerCamera;
-    private readonly List<GameObject> activeReticles = new List<GameObject>();
+    private readonly Dictionary<GameObject, GameObject> activeReticles = new Dictionary<GameObject, GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        AddTargetReticle(CombatManager.ClosestEnemy);
+
+        targetingState = TargetingState.ClosestTarget;
         playerCamera = Camera.main.gameObject;
-        SetDefaultReticle(CombatManager.ClosestEnemy);
     }
 
     private void OnEnable()
     {
-        CombatManager.OnClosestEnemyChanged += SetDefaultReticle;
+        CombatManager.OnClosestEnemyChanged += ClosestTargetReticle;
     }
 
     private void OnDisable()
     {
-        CombatManager.OnClosestEnemyChanged -= SetDefaultReticle;
+        CombatManager.OnClosestEnemyChanged -= ClosestTargetReticle;
     }
 
     private void LateUpdate()
     {
-        foreach(GameObject reticle in activeReticles)
+        foreach (var (reticle, target) in activeReticles.ToList())
         {
             Vector3 lookVector = playerCamera.transform.position - reticle.transform.position;
             Quaternion lookRotation = Quaternion.LookRotation(-lookVector, playerCamera.transform.up);
@@ -36,20 +40,66 @@ public class TargetingReticleManager : MonoBehaviour
         }
     }
 
-    private void SetDefaultReticle(GameObject closestEnemy)
+    private void UpdateTargetingState(TargetingState targetingState)
     {
-        if (closestEnemy == null)
+        this.targetingState = targetingState;
+
+        if (targetingState == TargetingState.ClosestTarget)
+            AddTargetReticle(CombatManager.ClosestEnemy);
+        else
+            Debug.Log("");
+    }
+
+    /// <summary>
+    /// Clears all existing reticles, and sets a reticle on the closest target.
+    /// </summary>
+    private void ClosestTargetReticle(GameObject target)
+    {
+        ClearReticles();
+        AddTargetReticle(target);
+    }
+
+    /// <summary>
+    /// Clears all existing reticles, and sets a reticle on each target.
+    /// </summary>
+    private void AllTargetReticle()
+    {
+        ClearReticles();
+
+        foreach (GameObject target in CombatManager.Instance.GetEnemiesInCombat())
+            AddTargetReticle(target);
+    }
+
+    /// <summary>
+    /// Adds a reticle on a specific target.
+    /// </summary>
+    private void AddTargetReticle(GameObject target)
+    {
+        if (target == null)
             return;
 
-        // Clear active reticles
-        for (int i = activeReticles.Count - 1; i >= 0; i--)
-        {
-            activeReticles[i].gameObject.SetActive(false);
-            activeReticles.Remove(activeReticles[i]);
-        }
+        GameObject newReticle = CombatObjectPool.Instance.GetPooledObject(reticlePrefab);
+        activeReticles.Add(newReticle, target);
 
-        activeReticles.Add(CombatObjectPool.Instance.GetPooledObject(reticlePrefab));
-        activeReticles[0].SetActive(true);
-        activeReticles[0].transform.position = closestEnemy.transform.position;
+        newReticle.SetActive(true);
+        newReticle.transform.position = target.transform.position;
     }
+
+    /// <summary>
+    /// Clears all active reticles.
+    /// </summary>
+    private void ClearReticles()
+    {
+        // Clear active reticles
+        foreach (var (reticle, target) in activeReticles.ToList())
+            reticle.gameObject.SetActive(false);
+
+        activeReticles.Clear();
+    }
+}
+
+public enum TargetingState
+{
+    ClosestTarget,
+    AllTarget
 }

@@ -776,7 +776,12 @@ public class CombatManager : MonoBehaviour
         return targetingManager;
     }
 
-    public List<IDamagable> GetEnemiesInCombat()
+    public List<GameObject> GetEnemiesInCombat()
+    {
+        return enemiesInCombat;
+    }
+
+    public List<IDamagable> GetDamagablesInCombat()
     {
         List<IDamagable> enemies = new List<IDamagable>();
 

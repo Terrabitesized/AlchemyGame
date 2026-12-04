@@ -24,7 +24,7 @@ public class TargetingManager : MonoBehaviour
     {
         if (CombatManager.Instance == null) return null;
 
-        List<IDamagable> targets = CombatManager.Instance.GetEnemiesInCombat();
+        List<IDamagable> targets = CombatManager.Instance.GetDamagablesInCombat();
 
         Debug.Log(targets.Count + " NUMBER OF ENEMIES");
 
@@ -49,6 +49,6 @@ public class TargetingManager : MonoBehaviour
     {
         if(CombatManager.Instance == null) return null;
 
-        return CombatManager.Instance.GetEnemiesInCombat();
+        return CombatManager.Instance.GetDamagablesInCombat();
     }
 }
