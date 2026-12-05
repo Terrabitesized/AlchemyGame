@@ -63,14 +63,15 @@ public class ChestInteractable : MonoBehaviour, IInteractable
 
     private IEnumerator ApplyOpenedState(bool immediate = false)
     {
-        if(immediate)
-        {
+        Quaternion startRotation = chestLid.transform.localRotation;
+        Quaternion endRotation = startRotation * Quaternion.Euler(135f, 0f, 0f);
 
+        if (immediate)
+        {
+            chestLid.transform.localRotation = endRotation;
             yield break;
         }
 
-        Quaternion startRotation = chestLid.transform.localRotation;
-        Quaternion endRotation = startRotation * Quaternion.Euler(135f, 0f, 0f);
         float progress = 0f;
 
         while (progress < 1f)
