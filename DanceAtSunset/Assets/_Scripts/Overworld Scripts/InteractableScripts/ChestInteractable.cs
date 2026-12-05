@@ -1,10 +1,27 @@
+using System.Collections;
+using Alchemy.Inspector;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(SaveableObject))]
 public class ChestInteractable : MonoBehaviour, IInteractable
 {
-    public string InteractionPrompt => "This is an interface that can just be used on anything interactable";
-    private bool hasBeenOpened = false;
+    public string InteractionPrompt => !hasBeenOpened ?
+        "This is an interface that can just be used on anything interactable" : "";
+
+    [Header("Reward Parameters")]
+    [SerializeField] private int goldReward;
+    [SerializeField] private int experienceReward;
+
+    [FoldoutGroup("Animation Parameters")]
+    [SerializeField] private GameObject chestLid;
+    [FoldoutGroup("Animation Parameters")]
+    [SerializeField] private AnimationCurve chestRotationCurve;
+    [FoldoutGroup("Animation Parameters")]
+    [SerializeField] private float chestRotationTime = .5f;
+
+    [ReadOnly]
+    [SerializeField] private bool hasBeenOpened = false;
     private SaveableObject saveableObjectData;
 
     private void Start()
@@ -16,22 +33,22 @@ public class ChestInteractable : MonoBehaviour, IInteractable
             saveableObjectData.UniqueID, "Opened");
 
         if(hasBeenOpened)
-            ApplyOpenedState();
+            StartCoroutine(ApplyOpenedState(true));
     }
 
     public void Interact()
     {
-        if(hasBeenOpened) return;
+        if(hasBeenOpened)
+            return;
 
-        // Implement the logic to open the chest here
-        Debug.Log("Chest opened!");
-        PlayerSession.PlayerData.ModifyGold(20);
+        PlayerSession.PlayerData.ModifyGold(goldReward);
+        PlayerSession.PlayerData.AddExperience(experienceReward);
+
         hasBeenOpened = true;
 
-        WorldStateManager.Instance.SetFlag(
-            saveableObjectData.UniqueID, "Opened", true);
+        WorldStateManager.Instance.SetFlag(saveableObjectData.UniqueID, "Opened", true);
 
-        ApplyOpenedState();
+        StartCoroutine(ApplyOpenedState());
     }
 
     public void InteractRangeEnter()
@@ -44,8 +61,25 @@ public class ChestInteractable : MonoBehaviour, IInteractable
 
     }
 
-    private void ApplyOpenedState()
+    private IEnumerator ApplyOpenedState(bool immediate = false)
     {
-        transform.localScale = Vector3.one;
+        if(immediate)
+        {
+
+            yield break;
+        }
+
+        Quaternion startRotation = chestLid.transform.localRotation;
+        Quaternion endRotation = startRotation * Quaternion.Euler(135f, 0f, 0f);
+        float progress = 0f;
+
+        while (progress < 1f)
+        {
+            yield return null;
+
+            progress += Time.deltaTime / chestRotationTime;
+
+            chestLid.transform.localRotation = Quaternion.Slerp(startRotation, endRotation, chestRotationCurve.Evaluate(progress));
+        }
     }
 }
