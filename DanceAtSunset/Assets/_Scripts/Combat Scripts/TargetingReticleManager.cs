@@ -140,6 +140,7 @@ public class TargetingReticleManager : MonoBehaviour
         activeReticles.Add(newReticle, target);
 
         newReticle.SetActive(true);
+        newReticle.transform.SetParent(target.transform, false);
         newReticle.transform.position = target.transform.position;
     }
 
@@ -150,7 +151,10 @@ public class TargetingReticleManager : MonoBehaviour
     {
         // Clear active reticles
         foreach (var (reticle, target) in activeReticles.ToList())
+        {
             reticle.gameObject.SetActive(false);
+            reticle.transform.SetParent(CombatObjectPool.Instance.gameObject.transform, false);
+        }
 
         activeReticles.Clear();
     }
