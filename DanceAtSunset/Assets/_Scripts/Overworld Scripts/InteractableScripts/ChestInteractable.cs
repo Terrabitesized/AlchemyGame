@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Alchemy.Inspector;
 using UnityEngine;
@@ -6,13 +7,15 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(SaveableObject))]
 public class ChestInteractable : MonoBehaviour, IInteractable
 {
+    public static event Action<ChestReward> OnChestOpened;
     public string InteractionPrompt => !hasBeenOpened ?
-        "This is an interface that can just be used on anything interactable" : "";
+        "Press F to Open!" : "";
 
     [Header("Reward Parameters")]
-    [SerializeField] private int goldReward;
-    [SerializeField] private int experienceReward;
+    [SerializeField] private ChestReward reward;
 
+    [FoldoutGroup("Animation Parameters")]
+    [SerializeField] private GameObject openingVFX;
     [FoldoutGroup("Animation Parameters")]
     [SerializeField] private GameObject chestLid;
     [FoldoutGroup("Animation Parameters")]
@@ -41,11 +44,11 @@ public class ChestInteractable : MonoBehaviour, IInteractable
         if(hasBeenOpened)
             return;
 
-        PlayerSession.PlayerData.ModifyGold(goldReward);
-        PlayerSession.PlayerData.AddExperience(experienceReward);
+        PlayerSession.PlayerData.ModifyGold(reward.GoldReward);
+        PlayerSession.PlayerData.AddExperience(reward.ExperienceReward);
+        OnChestOpened?.Invoke(reward);
 
         hasBeenOpened = true;
-
         WorldStateManager.Instance.SetFlag(saveableObjectData.UniqueID, "Opened", true);
 
         StartCoroutine(ApplyOpenedState());
@@ -72,8 +75,13 @@ public class ChestInteractable : MonoBehaviour, IInteractable
             yield break;
         }
 
-        float progress = 0f;
+        // Spawn opening VFX
+        GameObject newVFX = Instantiate(openingVFX);
+        newVFX.transform.localPosition = transform.localPosition;
+        newVFX.transform.localRotation = transform.localRotation;
 
+        // Animate opening
+        float progress = 0f;
         while (progress < 1f)
         {
             yield return null;
@@ -82,5 +90,15 @@ public class ChestInteractable : MonoBehaviour, IInteractable
 
             chestLid.transform.localRotation = Quaternion.Slerp(startRotation, endRotation, chestRotationCurve.Evaluate(progress));
         }
+
+        yield return new WaitForSeconds(2f);
+        Destroy(newVFX);
     }
+}
+
+[Serializable]
+public class ChestReward
+{
+    public int GoldReward;
+    public int ExperienceReward;
 }

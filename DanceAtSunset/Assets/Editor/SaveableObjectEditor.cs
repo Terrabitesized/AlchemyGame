@@ -18,18 +18,6 @@ public class SaveableObjectEditor : Editor
                 "This object does not have a Save ID.",
                 MessageType.Warning
             );
-
-            if (GUILayout.Button("Generate Save ID"))
-            {
-                Undo.RecordObject(saveable, "Generate Save ID");
-
-                saveable.GenerateID();
-
-                EditorUtility.SetDirty(saveable);
-
-                if (PrefabUtility.IsPartOfPrefabInstance(saveable))
-                    PrefabUtility.RecordPrefabInstancePropertyModifications(saveable);
-            }
         }
         else
         {
@@ -39,6 +27,18 @@ public class SaveableObjectEditor : Editor
                 "This object's Save ID is assigned.",
                 MessageType.Info
             );
+        }
+
+        if (GUILayout.Button(saveable.HasID ? "Re-Generate Save ID" : "Generate Save ID"))
+        {
+            Undo.RecordObject(saveable, "Generate Save ID");
+
+            saveable.GenerateID();
+
+            EditorUtility.SetDirty(saveable);
+
+            if (PrefabUtility.IsPartOfPrefabInstance(saveable))
+                PrefabUtility.RecordPrefabInstancePropertyModifications(saveable);
         }
     }
 }

@@ -12,9 +12,6 @@ public class SaveableObject : MonoBehaviour
 
     public void GenerateID()
     {
-        if (HasID)
-            return;
-
         uniqueID = Guid.NewGuid().ToString();
     }
 }

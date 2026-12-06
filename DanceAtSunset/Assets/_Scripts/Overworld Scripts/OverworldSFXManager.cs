@@ -1,3 +1,4 @@
+using Alchemy.Inspector;
 using UnityEngine;
 
 public class OverworldSFXManager : MonoBehaviour
@@ -10,10 +11,15 @@ public class OverworldSFXManager : MonoBehaviour
     [SerializeField] private AudioClip savePointEnter;
     [SerializeField] private AudioClip savePointInteract;
 
-    [Header("Menu")]
+    [FoldoutGroup("Menu SFX")]
     [SerializeField] private AudioClip menuOpen;
+    [FoldoutGroup("Menu SFX")]
     [SerializeField] private AudioClip menuClose;
+    [FoldoutGroup("Menu SFX")]
     [SerializeField] private AudioClip changeMenuTab;
+
+    [FoldoutGroup("Interactable SFX")]
+    [SerializeField] private AudioClip chestOpen;
 
     private void Awake()
     {
@@ -28,6 +34,7 @@ public class OverworldSFXManager : MonoBehaviour
         OverworldMenuManager.OnMenuOpened += PlayMenuOpened;
         OverworldMenuManager.OnMenuClosed += PlayMenuClosed;
         OverworldMenuManager.OnMenuTabChanged += PlayMenuTabChanged;
+        ChestInteractable.OnChestOpened += PlayChestOpen;
     }
 
     private void OnDisable()
@@ -35,6 +42,7 @@ public class OverworldSFXManager : MonoBehaviour
         OverworldMenuManager.OnMenuOpened -= PlayMenuOpened;
         OverworldMenuManager.OnMenuClosed -= PlayMenuClosed;
         OverworldMenuManager.OnMenuTabChanged -= PlayMenuTabChanged;
+        ChestInteractable.OnChestOpened -= PlayChestOpen;
     }
 
     public void PlaySavePointEnter()
@@ -63,5 +71,10 @@ public class OverworldSFXManager : MonoBehaviour
     private void PlayMenuClosed()
     {
         sfxSource?.PlayOneShot(menuClose);
+    }
+
+    private void PlayChestOpen(ChestReward cr)
+    {
+        sfxSource?.PlayOneShot(chestOpen);
     }
 }
