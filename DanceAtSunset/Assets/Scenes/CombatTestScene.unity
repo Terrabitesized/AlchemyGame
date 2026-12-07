@@ -5808,17 +5808,9 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6290450295076647698, guid: 0133452d4798c4946948510420fc14dd, type: 3}
-      propertyPath: pm
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6290450295076647698, guid: 0133452d4798c4946948510420fc14dd, type: 3}
       propertyPath: map
       value: 
       objectReference: {fileID: 1779165731}
-    - target: {fileID: 6290450295076647698, guid: 0133452d4798c4946948510420fc14dd, type: 3}
-      propertyPath: ultimate
-      value: 
-      objectReference: {fileID: 11400000, guid: 68fbb68b05dc2eb4ab71d51a09ea7095, type: 2}
     - target: {fileID: 6290450295076647698, guid: 0133452d4798c4946948510420fc14dd, type: 3}
       propertyPath: subtitles
       value: 
@@ -5827,18 +5819,6 @@ PrefabInstance:
       propertyPath: combatBarrier
       value: 
       objectReference: {fileID: 1481003828}
-    - target: {fileID: 6290450295076647698, guid: 0133452d4798c4946948510420fc14dd, type: 3}
-      propertyPath: DEFAULT_ENEMIES.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6290450295076647698, guid: 0133452d4798c4946948510420fc14dd, type: 3}
-      propertyPath: 'DEFAULT_ENEMIES.Array.data[0]'
-      value: 
-      objectReference: {fileID: 4291496097110664648, guid: f7ba1a03b63e0b449a334692fb92e880, type: 3}
-    - target: {fileID: 6290450295076647698, guid: 0133452d4798c4946948510420fc14dd, type: 3}
-      propertyPath: 'DEFAULT_ENEMIES.Array.data[1]'
-      value: 
-      objectReference: {fileID: 4291496097110664648, guid: f7ba1a03b63e0b449a334692fb92e880, type: 3}
     - target: {fileID: 6547413790756829661, guid: 0133452d4798c4946948510420fc14dd, type: 3}
       propertyPath: m_Name
       value: MainCombatManager

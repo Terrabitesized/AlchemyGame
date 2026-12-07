@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Alchemy.Inspector;
 using TMPro;
 using Unity.Behavior;
 using UnityEngine;
@@ -37,6 +38,15 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private GameObject combatBarrier;
     [SerializeField] private TargetingManager targetingManager;
     private bool finalSequencePlaying = false;
+
+    [FoldoutGroup("Battle Start Animation")]
+    [SerializeField] private CanvasGroup battleStartCanvasGroup;
+    [FoldoutGroup("Battle Start Animation")]
+    [SerializeField] private AnimationCurve battleStartAlphaCurve;
+    [FoldoutGroup("Battle Start Animation")]
+    [SerializeField] private AnimationCurve battleStartPositionCurve;
+    [FoldoutGroup("Battle Start Animation")]
+    [SerializeField] private float battleStartAnimationDuration;
 
     [SerializeField] private GameObject map;
 
@@ -109,6 +119,8 @@ public class CombatManager : MonoBehaviour
 
         // Reset Ultimate charge
         resonanceCharge = StaticCombatData.resonanceCharge;
+
+        battleStartCanvasGroup.alpha = 0f;
 
         // Set spells
         if(PlayerSession.PlayerData.EquippedSpellIDs != null)
@@ -226,6 +238,8 @@ public class CombatManager : MonoBehaviour
 
     void Start()
     {
+        StartCoroutine(BattleStartAnimation());
+
         player.transform.position = new Vector3(0f, 1f, -15f);
 
         // Set reference to PlayerStats
@@ -349,6 +363,22 @@ public class CombatManager : MonoBehaviour
             OnClosestEnemyChanged?.Invoke(tempClosestEnemy);
 
         ClosestEnemy = tempClosestEnemy;
+    }
+
+    private IEnumerator BattleStartAnimation()
+    {
+        float progress = 0f;
+        while (progress < 1f)
+        {
+            yield return null;
+
+            progress += Time.deltaTime / battleStartAnimationDuration;
+
+
+            battleStartCanvasGroup.gameObject.transform.localPosition = 
+                new Vector3(battleStartPositionCurve.Evaluate(progress), .01f, 0f);
+            battleStartCanvasGroup.alpha = battleStartAlphaCurve.Evaluate(progress);
+        }
     }
 
     #region SPELL_CASTING
