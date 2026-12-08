@@ -42,6 +42,8 @@ public class DialogueInteractable : MonoBehaviour, IInteractable
     {
         float progress = 0f;
         Vector3 direction = OverworldManager.Instance.GetPlayer().transform.position - transform.position;
+        direction.y = 0f;
+
         Quaternion startRotation = rotateTowardsPlayer ? defaultRotation : Quaternion.LookRotation(direction, transform.up);
         Quaternion endRotation = rotateTowardsPlayer ? Quaternion.LookRotation(direction, transform.up) : defaultRotation;
 
