@@ -40,7 +40,9 @@ public class CombatManager : MonoBehaviour
     private bool finalSequencePlaying = false;
 
     [FoldoutGroup("Battle Start Animation")]
-    [SerializeField] private CanvasGroup battleStartCanvasGroup;
+    [SerializeField] private CanvasGroup normalBattleCanvasGroup;
+    [FoldoutGroup("Battle Start Animation")]
+    [SerializeField] private CanvasGroup bossBattleCanvasGroup;
     [FoldoutGroup("Battle Start Animation")]
     [SerializeField] private AnimationCurve battleStartAlphaCurve;
     [FoldoutGroup("Battle Start Animation")]
@@ -119,8 +121,6 @@ public class CombatManager : MonoBehaviour
 
         // Reset Ultimate charge
         resonanceCharge = StaticCombatData.resonanceCharge;
-
-        battleStartCanvasGroup.alpha = 0f;
 
         // Set spells
         if(PlayerSession.PlayerData.EquippedSpellIDs != null)
@@ -367,6 +367,9 @@ public class CombatManager : MonoBehaviour
 
     private IEnumerator BattleStartAnimation()
     {
+        CanvasGroup target = StaticCombatData.CombatType == CombatType.Boss ?
+            bossBattleCanvasGroup : normalBattleCanvasGroup;
+
         float progress = 0f;
         while (progress < 1f)
         {
@@ -375,9 +378,9 @@ public class CombatManager : MonoBehaviour
             progress += Time.deltaTime / battleStartAnimationDuration;
 
 
-            battleStartCanvasGroup.gameObject.transform.localPosition = 
+            target.gameObject.transform.localPosition = 
                 new Vector3(battleStartPositionCurve.Evaluate(progress), .01f, 0f);
-            battleStartCanvasGroup.alpha = battleStartAlphaCurve.Evaluate(progress);
+            target.alpha = battleStartAlphaCurve.Evaluate(progress);
         }
     }
 
