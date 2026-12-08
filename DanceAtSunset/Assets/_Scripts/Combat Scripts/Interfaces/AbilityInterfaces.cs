@@ -66,9 +66,6 @@ public class Ability
 
 public interface IDamagable
 {
-    /// <summary>
-    /// Returns true if the IDamagable was killed after taking this damage.
-    /// </summary>
     Stats Stats { get; set; }
     public void TakeDamage(int basePower, Stats attackerStats);
     void ApplyEffect(IEffect<IDamagable> effect, IDamagable attacker);
