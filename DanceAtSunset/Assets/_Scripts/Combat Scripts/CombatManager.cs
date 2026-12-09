@@ -280,7 +280,7 @@ public class CombatManager : MonoBehaviour
                         temp.GetComponent<BehaviorGraphAgent>().SetVariableValue<GameObject>("Self", temp);
                         float x_Pos = UnityEngine.Random.Range(-5f, 5f);
                         float z_Pos = UnityEngine.Random.Range(-5f, 5f);
-                        temp.transform.position = new Vector3(x_Pos, 1f, z_Pos);
+                        temp.transform.position = new Vector3(x_Pos, 0f, z_Pos);
 
                         // Reassign reference to clone, as to not modify prefab
                         SetEnemyName(temp, inheritedEnemies[i].name);
@@ -702,7 +702,7 @@ public class CombatManager : MonoBehaviour
         newEnemy.GetComponent<BehaviorGraphAgent>().SetVariableValue<GameObject>("Self", newEnemy);
         float x_Pos = UnityEngine.Random.Range(-10f, 10f);
         float z_Pos = UnityEngine.Random.Range(-10f, 10f);
-        newEnemy.transform.position = new Vector3(x_Pos, 1f, z_Pos);
+        newEnemy.transform.position = new Vector3(x_Pos, 0f, z_Pos);
 
         SetEnemyName(newEnemy, enemy.name);
         enemiesInCombat.Add(newEnemy);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -28,6 +29,12 @@ public class TargetingReticleManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        StartCoroutine(LateStart());
+    }
+
+    private IEnumerator LateStart()
+    {
+        yield return new WaitForEndOfFrame();
         AddTargetReticle(CombatManager.ClosestEnemy);
 
         targetingState = TargetingState.ClosestTarget;
@@ -50,8 +57,19 @@ public class TargetingReticleManager : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (playerCamera == null)
+            return;
+
         foreach (var (reticle, target) in activeReticles.ToList())
         {
+            if (reticle == null || target == null)
+            {
+                ResetReticleState();
+                break;
+            }
+
+            reticle.transform.position = target.GetComponentInChildren<Renderer>().bounds.center;
+
             Vector3 lookVector = playerCamera.transform.position - reticle.transform.position;
             Quaternion lookRotation = Quaternion.LookRotation(-lookVector, playerCamera.transform.up);
 
@@ -140,8 +158,7 @@ public class TargetingReticleManager : MonoBehaviour
         activeReticles.Add(newReticle, target);
 
         newReticle.SetActive(true);
-        newReticle.transform.SetParent(target.transform, false);
-        newReticle.transform.position = target.transform.position;
+        newReticle.transform.position = target.GetComponentInChildren<Renderer>().bounds.center;
     }
 
     /// <summary>

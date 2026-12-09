@@ -89,8 +89,12 @@ public class CrystalProjectile : MonoBehaviour
     {
         yield return MoveCrystal(target);
 
-        spell.spellAbility.Execute(target.GetComponent<IDamagable>(),
-            CombatManager.Instance.GetPlayerDamagable());
+        // Ensure target hasn't died in transit
+        if(target != null)
+        {
+            spell.spellAbility.Execute(target.GetComponent<IDamagable>(),
+                CombatManager.Instance.GetPlayerDamagable());
+        }
 
         ResetCrystal();
     }

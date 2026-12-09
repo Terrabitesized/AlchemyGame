@@ -58,7 +58,7 @@ public class EffectPopup : MonoBehaviour
             progress += Time.deltaTime / 1.5f;
 
             transform.position = new Vector3(transform.position.x,
-                Mathf.Lerp(.5f, 1.5f, verticalMovementCurve.Evaluate(progress)), transform.position.z);
+                Mathf.Lerp(.5f, 1f, verticalMovementCurve.Evaluate(progress)), transform.position.z);
         }
     }
 

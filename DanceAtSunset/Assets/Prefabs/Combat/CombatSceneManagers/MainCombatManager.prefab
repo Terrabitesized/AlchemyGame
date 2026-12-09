@@ -435,7 +435,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  battleStartAnimationDuration: 3.5
+  battleStartAnimationDuration: 2
   map: {fileID: 0}
   AutoFireCrystals: 0
   MaxCrystalCount: 3
