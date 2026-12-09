@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class EnemyStats : MonoBehaviour, IDamagable
 {
-    public static event Action<IEffect<IDamagable>> OnEffectApplied;
+    public static event Action<IEffect<IDamagable>, GameObject> OnEffectApplied;
     public static event Action<int, IDamagable> OnEnemyDamaged;
     public static event Action<int, IDamagable> OnEnemyShieldDamaged;
     public static event Action OnShieldBroken;
@@ -47,7 +47,8 @@ public class EnemyStats : MonoBehaviour, IDamagable
         activeEffects.Add(effect);
         effect.Apply(this, attacker);
 
-        OnEffectApplied?.Invoke(effect);
+        if(effect is not DamageEffect)
+            OnEffectApplied?.Invoke(effect, gameObject);
     }
 
     void RemoveEffect(IEffect<IDamagable> effect)

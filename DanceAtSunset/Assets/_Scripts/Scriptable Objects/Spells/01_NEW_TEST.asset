@@ -18,7 +18,7 @@ MonoBehaviour:
     targetingStrategy:
       rid: 4625067589465538674
     requiresCasting: 1
-    castDuration: 5
+    castDuration: 1
     followUpAbility:
       rid: -2
   spellId: 1
@@ -38,7 +38,9 @@ MonoBehaviour:
     - rid: 4625067589465538675
       type: {class: DamageOverTimeEffectFactory, ns: , asm: Assembly-CSharp}
       data:
-        duration: 10
+        EffectName: Poison
+        EffectIcon: {fileID: 21300000, guid: 65b1c5bedab4c3044aab3e350881142f, type: 3}
+        duration: 4
         tickInterval: 1
-        damagePerTick: 10
+        damagePerTick: 1
         statusEffect: 0

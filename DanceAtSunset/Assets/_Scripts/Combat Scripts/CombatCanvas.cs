@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Alchemy.Inspector;
 using NUnit.Framework;
 using TMPro;
 using Unity.Cinemachine;
@@ -59,6 +60,9 @@ public class CombatCanvas : MonoBehaviour
     [SerializeField] private float popupAlphaAnimateTime = .5f;
     private Coroutine popupAlphaAnimateCoroutine;
 
+    [FoldoutGroup("Effect Popups")]
+    [SerializeField] private GameObject effectPopupPrefab;
+
     [Header("Spell UI")]
     [SerializeField] private Transform spellHolderTransform;
     [SerializeField] private GameObject spellContainerPrefab;
@@ -109,6 +113,8 @@ public class CombatCanvas : MonoBehaviour
         CombatManager.OnSpellPrimed += EnableCastHealthWindow;
         CombatManager.OnSpellCast += DisableCastHealthWindow;
         CombatManager.OnSpellFail += DisableCastHealthWindow;
+
+        EnemyStats.OnEffectApplied += CreateEffectPopup;
     }
 
     private void OnDestroy()
@@ -122,6 +128,8 @@ public class CombatCanvas : MonoBehaviour
         CombatManager.OnSpellPrimed -= EnableCastHealthWindow;
         CombatManager.OnSpellCast -= DisableCastHealthWindow;
         CombatManager.OnSpellFail -= DisableCastHealthWindow;
+
+        EnemyStats.OnEffectApplied -= CreateEffectPopup;
 
         Instance = null;
     }
@@ -692,6 +700,14 @@ public class CombatCanvas : MonoBehaviour
     public CanvasGroup GetUltimateScreen()
     {
         return ultimateWhiteScreen.GetComponent<CanvasGroup>();
+    }
+
+    private void CreateEffectPopup(IEffect<IDamagable> effect, GameObject combatent)
+    {
+        GameObject effectPopup = CombatObjectPool.Instance.GetPooledObject(effectPopupPrefab);
+        effectPopup.GetComponent<EffectPopup>().Initialize(effect);
+
+        effectPopup.transform.position = combatent.transform.position;
     }
 
     private void OnValidate()

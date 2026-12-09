@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Spell
   spellAbility:
     effects:
-    - rid: 4625067137519059026
+    - rid: 2675508917344927856
     targetingStrategy:
-      rid: 4625067137519059025
+      rid: 2675508917344927858
     requiresCasting: 1
     castDuration: 15
     followUpAbility:
@@ -32,11 +32,17 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 4625067137519059025
-      type: {class: SingleTargeting, ns: , asm: Assembly-CSharp}
-      data: 
-    - rid: 4625067137519059026
-      type: {class: DamageEffectFactory, ns: , asm: Assembly-CSharp}
+    - rid: 2675508917344927856
+      type: {class: StatModifyingEffectFactory, ns: , asm: Assembly-CSharp}
       data:
-        basePower: 100
-        damageType: 0
+        EffectName: ATK Boost
+        EffectIcon: {fileID: 21300000, guid: 794121b41e6a9c94ea57abc1ee0c1530, type: 3}
+        statType: 2
+        operatorType: 0
+        value: 5
+        duration: 10
+    - rid: 2675508917344927858
+      type: {class: BounceTargeting, ns: , asm: Assembly-CSharp}
+      data:
+        bounces: 3
+        bounceInterval: 0.25

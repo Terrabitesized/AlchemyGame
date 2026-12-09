@@ -78,6 +78,9 @@ public interface IEffectFactory<TTarget>
 
 public interface IEffect<TTarget>
 {
+    public string EffectName { get; set; }
+    public Sprite EffectIcon { get; set; }
+
     void Apply(TTarget target, IDamagable attacker);
     void Cancel();
     event Action<IEffect<TTarget>> OnCompleted;
@@ -86,12 +89,22 @@ public interface IEffect<TTarget>
 [Serializable]
 public class DamageEffectFactory : IEffectFactory<IDamagable>
 {
+    [Header("Effect Display")]
+    public string EffectName;
+    public Sprite EffectIcon;
+
+    [Header("Effect Paramters")]
     public int basePower = 10;
     public DamageType damageType = DamageType.Typeless;
 
     public IEffect<IDamagable> Create()
     {
-        return new DamageEffect { basePower = basePower };
+        return new DamageEffect
+        {
+            EffectName = EffectName,
+            EffectIcon = EffectIcon,
+            basePower = basePower
+        };
     }
 
 }
@@ -102,6 +115,9 @@ public class DamageEffectFactory : IEffectFactory<IDamagable>
 [Serializable]
 public struct DamageEffect : IEffect<IDamagable>
 {
+    public string EffectName { get; set; }
+    public Sprite EffectIcon { get; set; }
+
     public int basePower;
     public DamageType damageType;
 
@@ -122,6 +138,11 @@ public struct DamageEffect : IEffect<IDamagable>
 [Serializable]
 public class StatModifyingEffectFactory : IEffectFactory<IDamagable>
 {
+    [Header("Effect Display")]
+    public string EffectName;
+    public Sprite EffectIcon;
+
+    [Header("Effect Paramters")]
     public StatType statType = StatType.Attack;
     public OperatorType operatorType = OperatorType.Add;
     public float value = 5;
@@ -131,6 +152,8 @@ public class StatModifyingEffectFactory : IEffectFactory<IDamagable>
     {
         return new StatModifyingEffect
         {
+            EffectName = EffectName,
+            EffectIcon = EffectIcon,
             statType = statType,
             operatorType = operatorType,
             value = value,
@@ -146,6 +169,9 @@ public class StatModifyingEffectFactory : IEffectFactory<IDamagable>
 [Serializable]
 public struct StatModifyingEffect : IEffect<IDamagable>
 {
+    public string EffectName { get; set; }
+    public Sprite EffectIcon { get; set; }
+
     public StatType statType;
     public OperatorType operatorType;
     public float value;
@@ -185,6 +211,11 @@ public enum StatusEffect { Poison, Burn, Sleep, Confuse };
 [Serializable]
 public class DamageOverTimeEffectFactory : IEffectFactory<IDamagable>
 {
+    [Header("Effect Display")]
+    public string EffectName;
+    public Sprite EffectIcon;
+
+    [Header("Effect Paramters")]
     public float duration = 5f;
     public float tickInterval = 1f;
     public int damagePerTick = 1;
@@ -194,6 +225,8 @@ public class DamageOverTimeEffectFactory : IEffectFactory<IDamagable>
     {
         return new DamageOverTimeEffect
         { 
+            EffectName = EffectName,
+            EffectIcon = EffectIcon,
             duration = duration,
             tickInterval = tickInterval,
             damagePerTick = damagePerTick
@@ -209,6 +242,9 @@ public class DamageOverTimeEffectFactory : IEffectFactory<IDamagable>
 [Serializable]
 public struct DamageOverTimeEffect : IEffect<IDamagable>
 {
+    public string EffectName { get; set; }
+    public Sprite EffectIcon { get; set; }
+
     public float duration;
     public float tickInterval;
     public int damagePerTick;

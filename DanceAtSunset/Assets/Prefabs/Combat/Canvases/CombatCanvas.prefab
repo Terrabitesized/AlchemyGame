@@ -9908,6 +9908,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   popupAlphaAnimateTime: 0.5
+  effectPopupPrefab: {fileID: 6809957084158498962, guid: b2bacdb2b903b6440ab8e8f2c6e7d2f6, type: 3}
   spellHolderTransform: {fileID: 223383738808235078}
   spellContainerPrefab: {fileID: 1490838839159178401, guid: 217fe7e220a424a498e2ea9ba357d707, type: 3}
   crystalsCollectedText: {fileID: 103187063755475248}
