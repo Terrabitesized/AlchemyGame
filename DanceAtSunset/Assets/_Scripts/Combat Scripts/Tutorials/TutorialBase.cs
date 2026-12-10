@@ -79,7 +79,6 @@ public class CrystalTutorial : TutorialBase
             inputHandler?.EnableCombatInput();
             CombatMovement.Instance.TogglePlayerCameraRotatable(true);
             CombatManager.Instance.EnemiesCanAttack = false;
-            Debug.Log("Now collect a crystal!");
         }));
 
         // Add a step that waits for crystal collection here.
@@ -88,7 +87,7 @@ public class CrystalTutorial : TutorialBase
         steps.Add(new ActionStep(() =>
         {
             inputHandler?.EnableUIInput();
-            CombatCanvas.Instance.SetPopup("Good! Get 3 of those and rock this hoe's shit.", 999f);
+            CombatCanvas.Instance.SetPopup("Getting 3 of those and pressing 'F' will fire an attack.", 999f);
         }));
 
         steps.Add(new WaitForContinueStep(inputHandler));

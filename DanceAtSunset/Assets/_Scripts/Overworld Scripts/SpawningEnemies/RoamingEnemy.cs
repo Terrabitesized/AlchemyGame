@@ -185,7 +185,7 @@ public class RoamingEnemy : MonoBehaviour
 
     private void CombatSetup(Collider player)
     {
-        StaticCombatData.SetupCombat(player.gameObject.transform, Enemies, CombatType.Boss);
+        StaticCombatData.SetupCombat(player.gameObject.transform, Enemies, CombatType.Normal);
 
         if (ScreenShatter.Instance != null)
             StartCoroutine(ScreenShatter.Instance.TakeScreenshot());

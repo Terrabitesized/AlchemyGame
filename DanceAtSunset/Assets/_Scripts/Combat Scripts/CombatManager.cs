@@ -79,7 +79,7 @@ public class CombatManager : MonoBehaviour
     private int numberOfCrystals = 0;
 
     public static int resonanceCharge = -1;
-    public static int resonanceChargeMax = 5;
+    public static int resonanceChargeMax = 15;
 
     [Header("Victory Variables")]
     [SerializeField] private int experienceEarned = 0;

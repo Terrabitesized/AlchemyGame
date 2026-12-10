@@ -104,7 +104,7 @@ public class CrystalProjectile : MonoBehaviour
         float travelTime = 0f;
 
         Vector3 startPosition = transform.position;
-        Vector3 targetPosition = target.transform.position;
+        Vector3 targetPosition = target.GetComponentInChildren<Renderer>().bounds.center;
 
         Vector3 travelDirection =
             (targetPosition - startPosition).normalized;
@@ -131,7 +131,7 @@ public class CrystalProjectile : MonoBehaviour
             if (target == null)
                 target = CombatManager.ClosestEnemy;
 
-            targetPosition = target.transform.position;
+            targetPosition = target.GetComponentInChildren<Renderer>().bounds.center;
 
             float progress = Mathf.Clamp01(
                 travelTime / expectedTravelTime
