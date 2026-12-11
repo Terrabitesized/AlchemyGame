@@ -50,6 +50,11 @@ public class PlayerData
         this.TotalPlayTime = TotalPlayTime;
     }
 
+    public void FullHeal()
+    {
+        SetHealth(PlayerBaseStats.MaxHealth);
+    }
+
     public void SetHealth(int currentHealth)
     {
         PlayerBaseStats.CurrentHealth = currentHealth;
