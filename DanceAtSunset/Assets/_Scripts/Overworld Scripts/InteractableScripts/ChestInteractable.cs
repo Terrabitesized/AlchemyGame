@@ -50,7 +50,6 @@ public class ChestInteractable : MonoBehaviour, IInteractable
 
         hasBeenOpened = true;
         WorldStateManager.Instance.SetFlag(saveableObjectData.UniqueID, "Opened", true);
-
         StartCoroutine(ApplyOpenedState());
     }
 

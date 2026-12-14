@@ -4,10 +4,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerInteractionManager : MonoBehaviour
 {
-    public event Action<IInteractable> OnInteractableChanged;
-    public event Action<IInteractable> OnInteractableCleared;
+    public static event Action<IInteractable> OnInteractableChanged;
+    public static event Action<IInteractable> OnInteractableCleared;
 
-    private IInteractable currentInteractable;
+    private static IInteractable currentInteractable;
 
     [SerializeField] private InputHandler inputHandler;
 
@@ -50,7 +50,7 @@ public class PlayerInteractionManager : MonoBehaviour
         interactable.InteractRangeEnter();
     }
 
-    private void ClearInteractable(IInteractable interactable)
+    private static void ClearInteractable(IInteractable interactable)
     {
         currentInteractable = null;
         OnInteractableCleared?.Invoke(interactable);
