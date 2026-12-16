@@ -15,9 +15,6 @@ public class SaveMenu : MonoBehaviour
     public static SaveMenu Instance;
     [SerializeField] private InputHandler inputHandler;
 
-    private CanvasGroup canvasGroup;
-
-
     [Header("Save Slots")]
     public GameObject DefaultSaveSlotObject;
     public TextMeshProUGUI slot1Text;
@@ -37,6 +34,8 @@ public class SaveMenu : MonoBehaviour
     public TextMeshProUGUI deleteText;
 
     [SerializeField] private SaveMenuState saveMenuState;
+    private CanvasGroup canvasGroup;
+
     private int pendingDeleteSlot;
 
     private void Awake()
