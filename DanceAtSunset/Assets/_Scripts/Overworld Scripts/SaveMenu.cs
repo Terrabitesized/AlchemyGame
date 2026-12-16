@@ -15,7 +15,7 @@ public class SaveMenu : MonoBehaviour
     public static SaveMenu Instance;
     [SerializeField] private InputHandler inputHandler;
 
-    public GameObject panel;
+    private CanvasGroup canvasGroup;
 
 
     [Header("Save Slots")]
@@ -49,7 +49,10 @@ public class SaveMenu : MonoBehaviour
 
     private void Start()
     {
-        panel.SetActive(false);
+        canvasGroup = GetComponent<CanvasGroup>();
+
+        Close();
+
         saveMenuState = SaveMenuState.Null;
         
         if (OverwritePanel!= null)
@@ -83,7 +86,10 @@ public class SaveMenu : MonoBehaviour
 
     public void Open()
     {
-        panel.SetActive(true);
+        canvasGroup.alpha = 1f;
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.interactable = true;
+
         saveMenuState = SaveMenuState.Main;
 
         RefreshSlots();
@@ -95,7 +101,10 @@ public class SaveMenu : MonoBehaviour
 
     public void Close()
     {
-        panel.SetActive(false);
+        canvasGroup.alpha = 0f;
+        canvasGroup.blocksRaycasts = false;
+        canvasGroup.interactable = false;
+
         saveMenuState = SaveMenuState.Null;
 
         inputHandler.EnableOverworldInput();

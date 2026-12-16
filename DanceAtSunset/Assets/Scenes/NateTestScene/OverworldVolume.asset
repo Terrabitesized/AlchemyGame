@@ -34,6 +34,9 @@ MonoBehaviour:
   highQualityFiltering:
     m_OverrideState: 1
     m_Value: 0
+  filter:
+    m_OverrideState: 0
+    m_Value: 0
   downscale:
     m_OverrideState: 0
     m_Value: 0
@@ -148,7 +151,7 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {x: 0.78472924, y: 0.83120835, z: 1, w: 0.37220076}
+    m_Value: {x: 0.78472924, y: 0.8312083, z: 1, w: 0.37220076}
   midtones:
     m_OverrideState: 0
     m_Value: {x: 1, y: 1, z: 1, w: 0}
@@ -188,4 +191,4 @@ MonoBehaviour:
     m_Value: {x: 1, y: 1, z: 1, w: 0}
   gain:
     m_OverrideState: 0
-    m_Value: {x: 0.8413249, y: 0.8626063, z: 1, w: 0.27181476}
+    m_Value: {x: 0.8413249, y: 0.8626062, z: 1, w: 0.27181476}
